@@ -1,0 +1,49 @@
+{% extends 'main/layout.html' %}
+{% block title %}Реєстрація в магазині{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Реєстрація в інтернет-магазині</h4>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 mb-3">{{ form.first_name.label_tag }} {{ form.first_name }}</div>
+                    <div class="col-md-6 mb-3">{{ form.last_name.label_tag }} {{ form.last_name }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">{{ form.age.label_tag }} {{ form.age }}</div>
+                    <div class="col-md-6 mb-3">{{ form.gender.label_tag }} {{ form.gender }}</div>
+                </div>
+                <div class="mb-3">{{ form.email.label_tag }} {{ form.email }}</div>
+                <div class="mb-3">{{ form.address.label_tag }} {{ form.address }}</div>
+                
+                <div class="mb-3 form-check">
+                    {{ form.newsletter }}
+                    <label class="form-check-label" for="{{ form.newsletter.id_for_label }}">
+                        {{ form.newsletter.label }}
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Зареєструватися</button>
+            </form>
+
+            {% if data %}
+                <div class="mt-4 p-3 bg-light border rounded">
+                    <h5 class="text-success mb-2">Дані успішно отримано:</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><strong>Ім'я та прізвище:</strong> {{ data.first_name }} {{ data.last_name }}</li>
+                        <li><strong>Вік:</strong> {{ data.age }}</li>
+                        <li><strong>Стать:</strong> {{ data.gender }}</li>
+                        <li><strong>Email:</strong> {{ data.email }}</li>
+                        <li><strong>Адреса доставки:</strong> {{ data.address }}</li>
+                        <li><strong>Підписка на новини:</strong> {% if data.newsletter %}Так{% else %}Ні{% endif %}</li>
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

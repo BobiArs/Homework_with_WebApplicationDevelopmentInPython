@@ -15,5 +15,8 @@ urlpatterns = [
     path('facts/<path:subpath>', views.facts),
     path('contacts/', views.contacts, name='contacts'),
     path('contacts/<path:subpath>', views.contacts),
-
+    path('login/', views.login_view, name='login'),
+    path('calculate/', views.calculate_numbers, name='calculate'),
+    path('shop-register/', views.shop_register, name='shop_register'),
+    path('programmer-day/', views.programmer_day, name='programmer_day'),
 ]

@@ -1,0 +1,39 @@
+{% extends 'main/layout.html' %}
+{% block title %}Обчислення{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Обчислення для трьох чисел</h4>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-2">{{ form.num1.label_tag }} {{ form.num1 }}</div>
+                <div class="mb-2">{{ form.num2.label_tag }} {{ form.num2 }}</div>
+                <div class="mb-3">{{ form.num3.label_tag }} {{ form.num3 }}</div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">{{ form.operation.label }}:</label>
+                    {% for radio in form.operation %}
+                        <div class="form-check">
+                            {{ radio.tag }}
+                            <label class="form-check-label" for="{{ radio.id_for_label }}">
+                                {{ radio.choice_label }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit</button>
+            </form>
+
+            {% if result %}
+                <div class="alert alert-info mt-3 mb-0 fw-bold">
+                    {{ result }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
