@@ -1,0 +1,22 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Видалення контакту{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="card">
+        <h2 style="color: var(--danger);">Видалити контакт?</h2>
+        <p>
+            Ви дійсно хочете видалити контакт <strong>{{ contact.first_name }} {{ contact.last_name }}</strong> ({{ contact.phone }})?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="d-flex">
+                <a href="{% url 'phonebook_list' %}" class="btn btn-secondary">Скасувати</a>
+                <button type="submit" class="btn btn-danger">Так, видалити</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

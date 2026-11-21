@@ -15,16 +15,39 @@
             <a class="brand" href="{% url 'index' %}">Вінниця та CV</a>
             <nav aria-label="Основна навігація">
                 <ul class="site-nav">
-                    <li><a {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %} href="{% url 'index' %}">Резюме</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'news' %}aria-current="page"{% endif %} href="{% url 'news' %}">Новини</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'management' %}aria-current="page"{% endif %} href="{% url 'management' %}">Керівництво</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'facts' %}aria-current="page"{% endif %} href="{% url 'facts' %}">Факти</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'history' or request.resolver_match.url_name == 'history_people' or request.resolver_match.url_name == 'history_photos' %}aria-current="page"{% endif %} href="{% url 'history' %}">Історія</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'contacts' %}aria-current="page"{% endif %} href="{% url 'contacts' %}">Служби</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Вхід</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'calculate' %}aria-current="page"{% endif %} href="{% url 'calculate' %}">Обчислення</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'shop_register' %}aria-current="page"{% endif %} href="{% url 'shop_register' %}">Реєстрація</a></li>
-                    <li><a {% if request.resolver_match.url_name == 'programmer_day' %}aria-current="page"{% endif %} href="{% url 'programmer_day' %}">День програміста</a></li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %} href="{% url 'index' %}">Резюме</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'news' %}aria-current="page"{% endif %} href="{% url 'news' %}">Новини</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'management' %}aria-current="page"{% endif %} href="{% url 'management' %}">Керівництво</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'facts' %}aria-current="page"{% endif %} href="{% url 'facts' %}">Факти</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'history' or request.resolver_match.url_name == 'history_people' or request.resolver_match.url_name == 'history_photos' %}aria-current="page"{% endif %} href="{% url 'history' %}">Історія</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'contacts' %}aria-current="page"{% endif %} href="{% url 'contacts' %}">Служби</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Вхід</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'calculate' %}aria-current="page"{% endif %} href="{% url 'calculate' %}">Обчислення</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'shop_register' %}aria-current="page"{% endif %} href="{% url 'shop_register' %}">Реєстрація</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'programmer_day' %}aria-current="page"{% endif %} href="{% url 'programmer_day' %}">День програміста</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'phonebook_list' or request.resolver_match.url_name == 'contact_create' or request.resolver_match.url_name == 'contact_edit' or request.resolver_match.url_name == 'contact_delete' %}aria-current="page"{% endif %} href="{% url 'phonebook_list' %}">Телефонна книга</a>
+                    </li>
                 </ul>
             </nav>
         </div>

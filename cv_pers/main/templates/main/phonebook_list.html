@@ -1,0 +1,66 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Телефонна книга{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="margin: 0;">Телефонна книга</h2>
+        <a href="{% url 'contact_create' %}" class="btn btn-success">+ Додати контакт</a>
+    </div>
+
+    <!-- Пошук за ім'ям або прізвищем -->
+    <form method="GET" action="{% url 'phonebook_list' %}" class="mb-4">
+        <div class="d-flex align-items-center">
+            <label>
+                <input type="text" name="q" value="{{ query }}" class="form-control" style="max-inline-size: 24rem;" placeholder="Пошук за ім'ям або прізвищем...">
+            </label>
+            <button type="submit" class="btn">Знайти</button>
+            {% if query %}
+                <a href="{% url 'phonebook_list' %}" class="btn btn-secondary">Скинути</a>
+            {% endif %}
+        </div>
+    </form>
+
+    <!-- Таблиця контактів -->
+    {% if contacts %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Ім'я та прізвище</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Примітки</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                    <tr>
+                        <td><strong>{{ contact.first_name }} {{ contact.last_name }}</strong></td>
+                        <td>{{ contact.phone }}</td>
+                        <td>{{ contact.email|default:"—" }}</td>
+                        <td class="small">{{ contact.notes|default:"—" }}</td>
+                        <td>
+                            <div class="d-flex">
+                                <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-secondary btn-sm">Змінити</a>
+                                <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-danger btn-sm">Видалити</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert" style="margin-top: 20px;">
+            {% if query %}
+                За запитом «{{ query }}» контактів не знайдено.
+            {% else %}
+                Телефонна книга поки порожня. Натисніть «+ Додати контакт», щоб створити перший запис.
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

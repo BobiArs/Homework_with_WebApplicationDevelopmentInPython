@@ -19,4 +19,8 @@ urlpatterns = [
     path('calculate/', views.calculate_numbers, name='calculate'),
     path('shop-register/', views.shop_register, name='shop_register'),
     path('programmer-day/', views.programmer_day, name='programmer_day'),
+    path('phonebook/', views.phonebook_list, name='phonebook_list'),
+    path('phonebook/add/', views.contact_create, name='contact_create'),
+    path('phonebook/<int:pk>/edit/', views.contact_edit, name='contact_edit'),
+    path('phonebook/<int:pk>/delete/', views.contact_delete, name='contact_delete'),
 ]
