@@ -57,6 +57,9 @@
                     <li>
                         <a {% if request.resolver_match.url_name == 'countries_by_language' %}aria-current="page"{% endif %} href="{% url 'countries_by_language' %}">Мови світу</a>
                     </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'library_books' or request.resolver_match.url_name == 'library_readers' or request.resolver_match.url_name == 'library_login' %}aria-current="page"{% endif %} href="{% url 'library_books' %}">Бібліотека</a>
+                    </li>
                 </ul>
             </nav>
         </div>

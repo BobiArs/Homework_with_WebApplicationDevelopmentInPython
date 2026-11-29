@@ -1,13 +1,13 @@
 import datetime
-
 from django.http import Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import ShopRegisterForm, MathThreeForm, LoginForm, ProgrammerDayForm, ContactForm
-from .models import Contact
+from .models import Contact, Reader, Book
 from django.db.models import Q
-
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.decorators import login_required, permission_required
 from .services import get_all_countries
-
+from django.contrib.auth import login, logout
 
 def index(request):
     return render(request, 'main/index.html')
@@ -286,4 +286,56 @@ def countries_by_language(request):
         'selected_lang_name': selected_lang_name,
         'countries': filtered_countries,
         'error': error
+    })
+
+# Робота з БД -------------------------------------------------------------------------------------------------------------------
+def library_login(request):
+    if request.user.is_authenticated:
+        return redirect('library_books')
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect('library_books')
+    else:
+        form = AuthenticationForm()
+
+    for field in form.fields.values():
+        field.widget.attrs['class'] = 'form-control'
+
+    return render(request, 'main/library_login.html', {'form': form})
+
+def library_logout(request):
+    logout(request)
+    return redirect('library_login')
+
+@login_required(login_url='library_login')
+@permission_required('main.view_book', raise_exception=True)
+def library_books(request):
+    mode = request.GET.get('mode', 'all')
+
+    if mode == 'available':
+        books = Book.objects.filter(is_available=True)
+
+    else:
+        mode = 'all'
+        books = Book.objects.select_related('borrower').all()
+
+    return render(request, 'main/library_books.html', {
+        'books': books,
+        'mode': mode
+    })
+
+
+@login_required(login_url='library_login')
+def library_readers(request):
+    if not request.user.has_perm('main.view_reader'):
+        return render(request, 'main/library_access_denied.html', status=403)
+
+    readers = Reader.objects.prefetch_related('borrowed_books').all()
+    return render(request, 'main/library_readers.html', {
+        'readers': readers
     })

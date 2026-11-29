@@ -32,4 +32,11 @@ urlpatterns = [
     path('regions/', views.regions_list, name='regions_list'),
     path('regions/<str:region_name>/', views.region_detail, name='region_detail'),
     path('languages/', views.countries_by_language, name='countries_by_language'),
+
+    # Робота з БД ------------------------------------------------------------------------------------------------------------------
+
+    path('library/login/', views.library_login, name='library_login'),
+    path('library/logout/', views.library_logout, name='library_logout'),
+    path('library/books/', views.library_books, name='library_books'),
+    path('library/readers/', views.library_readers, name='library_readers'),
 ]

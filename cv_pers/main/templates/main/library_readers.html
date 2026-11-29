@@ -1,0 +1,54 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Бібліотека — Читачі{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="margin-bottom: 20px">Читачі бібліотеки</h2>
+        <div class="d-flex">
+            <a href="{% url 'library_books' %}" class="btn btn-secondary btn-sm">← До книг</a>
+            <a href="{% url 'library_logout' %}" class="btn btn-danger btn-sm">Вийти</a>
+        </div>
+    </div>
+
+    {% if readers %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Ім'я та прізвище</th>
+                        <th>Контактний телефон</th>
+                        <th>Email</th>
+                        <th>Дата запису</th>
+                        <th>Книги, які взяв читач</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reader in readers %}
+                    <tr>
+                        <td><strong>{{ reader.first_name }} {{ reader.last_name }}</strong></td>
+                        <td>{{ reader.phone }}</td>
+                        <td>{{ reader.email }}</td>
+                        <td>{{ reader.registration_date|date:"d.m.Y" }}</td>
+                        <td>
+                            {% if reader.borrowed_books.all %}
+                                <ul style="margin: 0; padding-inline-start: 1.2rem;">
+                                    {% for book in reader.borrowed_books.all %}
+                                        <li>{{ book.title }} ({{ book.author }})</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <span class="text-muted small">Немає взятих книг</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert">Список читачів порожній. Додайте читачів через адмін-панель.</div>
+    {% endif %}
+</div>
+{% endblock %}

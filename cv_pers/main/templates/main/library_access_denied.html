@@ -1,0 +1,15 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Доступ заборонено{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="card">
+        <h2 style="color: var(--danger);">Доступ обмежено (403)</h2>
+        <p>Ви увійшли у групі <strong>«Читачі»</strong>. Ваш обліковий запис дозволяє переглядати лише інформацію про книги.</p>
+        <div>
+            <a href="{% url 'library_books' %}" class="btn">Повернутися до каталогу книг</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

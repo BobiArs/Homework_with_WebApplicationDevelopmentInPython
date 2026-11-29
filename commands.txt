@@ -1,3 +1,4 @@
+# username: bobi1945
 # pass: bobibobibobi1945
 
 1. pip install django
