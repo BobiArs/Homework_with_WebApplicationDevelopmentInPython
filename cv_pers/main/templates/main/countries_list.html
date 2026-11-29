@@ -1,0 +1,25 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Усі країни світу{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Країни світу (Countrylayer API)</h2>
+    <p class="text-muted">Натисніть на назву країни, щоб переглянути детальну інформацію.</p>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% elif countries %}
+        <div class="row g-3">
+            {% for country in countries %}
+                <a href="{% url 'country_detail' country.alpha3Code %}" class="card" style="text-decoration: none; padding: 1rem;">
+                    <strong>{{ country.name }}</strong>
+                    <div class="small text-muted">Код: {{ country.alpha3Code }} | Регіон: {{ country.region|default:"—" }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert">Дані про країни відсутні.</div>
+    {% endif %}
+</div>
+{% endblock %}

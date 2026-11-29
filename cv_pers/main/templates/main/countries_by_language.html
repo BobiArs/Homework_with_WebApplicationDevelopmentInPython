@@ -1,0 +1,45 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Країни за мовою{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Пошук країн за мовою</h2>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% else %}
+        <form method="GET" action="{% url 'countries_by_language' %}" class="mb-4">
+            <div class="d-flex align-items-center">
+                <label>
+                    <select name="lang" class="form-select" style="max-inline-size: 24rem;">
+                        <option value="">-- Оберіть мову (наприклад, Spanish або German) --</option>
+                        {% for code, name in languages %}
+                            <option value="{{ code }}" {% if code == selected_lang %}selected{% endif %}>
+                                {{ name }} ({{ code }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <button type="submit" class="btn">Показати країни</button>
+            </div>
+        </form>
+
+        {% if selected_lang %}
+            <h3>Країни, де розмовляють мовою «{{ selected_lang_name }}» ({{ countries|length }}):</h3>
+            {% if countries %}
+                <div class="row g-3">
+                    {% for country in countries %}
+                        <a href="{% url 'country_detail' country.alpha3Code %}" class="card" style="text-decoration: none; padding: 1rem;">
+                            <strong>{{ country.name }}</strong>
+                            <div class="small text-muted">Столиця: {{ country.capital|default:"—" }} | Регіон: {{ country.region|default:"—" }}</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert">Країн із цією мовою не знайдено.</div>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

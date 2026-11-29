@@ -126,3 +126,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+COUNTRYLAYER_API_KEY = '7c98af4d8c5fe05e5860e8b88b6e83ab'

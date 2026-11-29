@@ -1,0 +1,71 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ country.name|default:"Інформація про країну" }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="margin: 0;">{{ country.name }}</h2>
+        <a href="{% url 'countries_list' %}" class="btn btn-secondary btn-sm">← До списку країн</a>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% elif country %}
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th>Офіційна назва</th>
+                    <td>{{ country.name }} ({{ country.nativeName|default:"—" }})</td>
+                </tr>
+                <tr>
+                    <th>Столиця (натисніть для деталей)</th>
+                    <td>
+                        {% if country.capital %}
+                            <a href="{% url 'capital_detail' country.alpha3Code %}"><strong>{{ country.capital }}</strong></a>
+                        {% else %}
+                            Не вказано
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Регіон / Субрегіон</th>
+                    <td>{{ country.region|default:"—" }} / {{ country.subregion|default:"—" }}</td>
+                </tr>
+                <tr>
+                    <th>Коди країни</th>
+                    <td>{{ country.alpha2Code }} / {{ country.alpha3Code }}</td>
+                </tr>
+                <tr>
+                    <th>Телефонний код</th>
+                    <td>+{{ country.callingCodes|join:", +" }}</td>
+                </tr>
+                <tr>
+                    <th>Населення</th>
+                    <td>{{ country.population|default:"Невідомо" }}</td>
+                </tr>
+                <tr>
+                    <th>Валюти</th>
+                    <td>
+                        {% for cur in country.currencies %}
+                            {{ cur.name }} ({{ cur.code }} {{ cur.symbol }}){% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            —
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Мови</th>
+                    <td>
+                        {% for lang in country.languages %}
+                            {{ lang.name }} ({{ lang.nativeName }}){% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            —
+                        {% endfor %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

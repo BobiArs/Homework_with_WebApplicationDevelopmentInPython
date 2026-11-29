@@ -1,0 +1,24 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Регіони світу{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Регіони світу</h2>
+    <p class="text-muted">Оберіть регіон, щоб переглянути інформацію про нього та перелік країн.</p>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% elif regions %}
+        <div class="row g-3">
+            {% for region in regions %}
+                <a href="{% url 'region_detail' region %}" class="card" style="text-decoration: none; text-align: center;">
+                    <h3 style="margin: 0;">{{ region }}</h3>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert">Регіони не знайдено.</div>
+    {% endif %}
+</div>
+{% endblock %}

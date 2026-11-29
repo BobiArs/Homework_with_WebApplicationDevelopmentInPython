@@ -1,0 +1,32 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Регіон: {{ region_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="margin: 0;">Регіон: {{ region_name }}</h2>
+        <a href="{% url 'regions_list' %}" class="btn btn-secondary btn-sm">← Усі регіони</a>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% else %}
+        <div class="alert mb-4">
+            <p style="margin: 0 0 .5rem;"><strong>Кількість країн у регіоні:</strong> {{ countries|length }}</p>
+            <p style="margin: 0 0 .5rem;"><strong>Загальне населення регіону:</strong> {{ total_population }}</p>
+            <p style="margin: 0;"><strong>Субрегіони:</strong> {{ subregions|join:", "|default:"—" }}</p>
+        </div>
+
+        <h3>Країни цього регіону:</h3>
+        <div class="row g-3">
+            {% for country in countries %}
+                <a href="{% url 'country_detail' country.alpha3Code %}" class="card" style="text-decoration: none; padding: 1rem;">
+                    <strong>{{ country.name }}</strong>
+                    <div class="small text-muted">Столиця: {{ country.capital|default:"—" }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

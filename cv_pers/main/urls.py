@@ -23,4 +23,13 @@ urlpatterns = [
     path('phonebook/add/', views.contact_create, name='contact_create'),
     path('phonebook/<int:pk>/edit/', views.contact_edit, name='contact_edit'),
     path('phonebook/<int:pk>/delete/', views.contact_delete, name='contact_delete'),
+
+    # Завантаження файла на сервер ----------------------------------------------------------------------------------------------
+
+    path('countries/', views.countries_list, name='countries_list'),
+    path('countries/<str:alpha3_code>/', views.country_detail, name='country_detail'),
+    path('countries/<str:alpha3_code>/capital/', views.capital_detail, name='capital_detail'),
+    path('regions/', views.regions_list, name='regions_list'),
+    path('regions/<str:region_name>/', views.region_detail, name='region_detail'),
+    path('languages/', views.countries_by_language, name='countries_by_language'),
 ]

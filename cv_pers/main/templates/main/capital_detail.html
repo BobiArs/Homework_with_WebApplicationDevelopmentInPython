@@ -1,0 +1,47 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Столиця: {{ country.capital }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 style="margin: 0;">Столиця: {{ country.capital }}</h2>
+            <a href="{% url 'country_detail' country.alpha3Code %}" class="btn btn-secondary btn-sm">← Назад до країни</a>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% elif country %}
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th>Назва столиці</th>
+                        <td><strong>{{ country.capital }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Країна</th>
+                        <td>{{ country.name }} ({{ country.alpha3Code }})</td>
+                    </tr>
+                    <tr>
+                        <th>Регіон розташування</th>
+                        <td>{{ country.region|default:"—" }} ({{ country.subregion|default:"—" }})</td>
+                    </tr>
+                    <tr>
+                        <th>Координати країни (широта, довгота)</th>
+                        <td>{{ country.latlng|join:", "|default:"Не вказано" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Часові пояси</th>
+                        <td>{{ country.timezones|join:", "|default:"—" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Телефонний код</th>
+                        <td>+{{ country.callingCodes|join:", +" }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
