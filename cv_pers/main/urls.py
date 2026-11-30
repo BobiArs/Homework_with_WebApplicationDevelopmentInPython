@@ -39,4 +39,12 @@ urlpatterns = [
     path('library/logout/', views.library_logout, name='library_logout'),
     path('library/books/', views.library_books, name='library_books'),
     path('library/readers/', views.library_readers, name='library_readers'),
+
+    # Робота з БД, обробка даних форми, яка прив'язана до БД -------------------------------------------------------------------------
+
+    path('sales/', views.sales_dashboard, name='sales_dashboard'),
+    path('sales/customers/add/', views.customer_create, name='customer_create'),
+    path('sales/sellers/add/', views.seller_create, name='seller_create'),
+    path('sales/products/add/', views.product_create, name='product_create'),
+    path('sales/add/', views.sale_create, name='sale_create'),
 ]

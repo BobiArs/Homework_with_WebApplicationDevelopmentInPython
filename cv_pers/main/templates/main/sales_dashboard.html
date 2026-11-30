@@ -1,0 +1,119 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Облік продажів{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="margin-bottom: 15px">
+        <h2 style="margin: 0;">Журнал продажів (пов'язані дані)</h2>
+        <div class="d-flex">
+            <a href="{% url 'sale_create' %}" class="btn btn-success btn-sm">+ Оформити продаж</a>
+            <a href="{% url 'customer_create' %}" class="btn btn-secondary btn-sm">+ Покупець</a>
+            <a href="{% url 'seller_create' %}" class="btn btn-secondary btn-sm">+ Продавець</a>
+            <a href="{% url 'product_create' %}" class="btn btn-secondary btn-sm">+ Товар</a>
+        </div>
+    </div>
+
+    {% if sales %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Дата продажу</th>
+                        <th>Товар</th>
+                        <th>Кількість</th>
+                        <th>Сума</th>
+                        <th>Покупець (ким куплено)</th>
+                        <th>Продавець (у кого куплено)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.sale_date|date:"d.m.Y" }}</td>
+                        <td><strong>{{ sale.product.name }}</strong></td>
+                        <td>{{ sale.quantity }} шт.</td>
+                        <td><strong>{{ sale.amount }} грн</strong></td>
+                        <td>{{ sale.customer.first_name }} {{ sale.customer.last_name }} ({{ sale.customer.phone }})</td>
+                        <td>{{ sale.seller.first_name }} {{ sale.seller.last_name }} — <span class="small text-muted">{{ sale.seller.position }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert" style="margin-top: 20px">Продажів поки немає. Спочатку додайте покупця, продавця та товар, а потім оформіть продаж.</div>
+    {% endif %}
+</div>
+
+<div class="card mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 style="margin-top: 20px;">Товари</h3>
+        <a href="{% url 'product_create' %}" class="btn btn-secondary btn-sm">+ Додати товар</a>
+    </div>
+    {% if products %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Назва товару</th>
+                        <th>Опис</th>
+                        <th>На складі</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr>
+                        <td><strong>{{ p.name }}</strong></td>
+                        <td class="small">{{ p.description }}</td>
+                        <td>{{ p.stock_quantity }} шт.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">Список товарів порожній.</p>
+    {% endif %}
+</div>
+
+<div class="row g-3" style="margin-top: 15px">
+    <div class="card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 style="margin-top: 20px;">Покупці</h3>
+            <a href="{% url 'customer_create' %}" class="btn btn-secondary btn-sm">+ Додати</a>
+        </div>
+        {% if customers %}
+            <ul class="list-group">
+                {% for c in customers %}
+                <li class="list-group-item">
+                    <strong>{{ c.first_name }} {{ c.last_name }}</strong>
+                    <div class="small text-muted">{{ c.phone }} | {{ c.email }}</div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">Покупців ще немає.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 style="margin-top: 0">Продавці</h3>
+            <a href="{% url 'seller_create' %}" class="btn btn-secondary btn-sm">+ Додати</a>
+        </div>
+        {% if sellers %}
+            <ul class="list-group">
+                {% for s in sellers %}
+                <li class="list-group-item">
+                    <strong>{{ s.first_name }} {{ s.last_name }}</strong> — <span class="text-primary small">{{ s.position }}</span>
+                    <div class="small text-muted">{{ s.phone }} | У штаті з {{ s.hire_date|date:"d.m.Y" }}</div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">Продавців ще немає.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

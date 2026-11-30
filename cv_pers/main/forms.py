@@ -1,7 +1,5 @@
 from django import forms
-
-from main.models import Contact
-
+from .models import Contact, Customer, Seller, Product, Sale
 
 # Форма входу
 class LoginForm(forms.Form):
@@ -113,4 +111,52 @@ class ContactForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.com'}),
             'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+380 XX XXX XX XX'}),
             'notes': forms.Textarea(attrs={'class': 'form-control', 'rows': 2, 'placeholder': 'Додаткова інформація...'}),
+        }
+
+# Робота з БД, обробка даних форми, яка прив'язана до БД ------------------------------------------------------------------------------------
+class CustomerForm(forms.ModelForm):
+    class Meta:
+        model = Customer
+        fields = ['first_name', 'last_name', 'email', 'phone']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+380...'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+        }
+
+class SellerForm(forms.ModelForm):
+    class Meta:
+        model = Seller
+        fields = ['first_name', 'last_name', 'phone', 'email', 'hire_date', 'position']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+380...'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'hire_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'position': forms.Select(attrs={'class': 'form-select'}),
+        }
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = ['name', 'description', 'stock_quantity']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+            'stock_quantity': forms.NumberInput(attrs={'class': 'form-control', 'min': 0}),
+        }
+
+class SaleForm(forms.ModelForm):
+    class Meta:
+        model = Sale
+        fields = ['customer', 'seller', 'product', 'sale_date', 'quantity', 'amount']
+        widgets = {
+            'customer': forms.Select(attrs={'class': 'form-select'}),
+            'seller': forms.Select(attrs={'class': 'form-select'}),
+            'product': forms.Select(attrs={'class': 'form-select'}),
+            'sale_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'quantity': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
+            'amount': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': 0}),
         }

@@ -1,8 +1,9 @@
 import datetime
 from django.http import Http404
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import ShopRegisterForm, MathThreeForm, LoginForm, ProgrammerDayForm, ContactForm
-from .models import Contact, Reader, Book
+from .forms import ShopRegisterForm, MathThreeForm, LoginForm, ProgrammerDayForm, ContactForm, CustomerForm, SellerForm, \
+    ProductForm, SaleForm
+from .models import Contact, Reader, Book, Customer, Seller, Product, Sale
 from django.db.models import Q
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required, permission_required
@@ -338,4 +339,86 @@ def library_readers(request):
     readers = Reader.objects.prefetch_related('borrowed_books').all()
     return render(request, 'main/library_readers.html', {
         'readers': readers
+    })
+
+# Робота з БД, обробка даних форми, яка прив'язана до БД --------------------------------------------------------------------------
+def sales_dashboard(request):
+    customers = Customer.objects.all()
+    sellers = Seller.objects.all()
+    products = Product.objects.all()
+    sales = Sale.objects.select_related('customer', 'seller', 'product').order_by('-sale_date')
+
+    return render(request, 'main/sales_dashboard.html', {
+        'customers': customers,
+        'sellers': sellers,
+        'products': products,
+        'sales': sales
+    })
+
+def customer_create(request):
+    if request.method == 'POST':
+        form = CustomerForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('sales_dashboard')
+
+    else:
+        form = CustomerForm()
+
+    return render(request, 'main/sales_entity_form.html', {
+        'form': form,
+        'title': 'Додати покупця'
+    })
+
+def seller_create(request):
+    if request.method == 'POST':
+        form = SellerForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('sales_dashboard')
+
+    else:
+        form = SellerForm()
+    return render(request, 'main/sales_entity_form.html', {
+        'form': form,
+        'title': 'Додати продавця'
+    })
+
+def product_create(request):
+    if request.method == 'POST':
+        form = ProductForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('sales_dashboard')
+    else:
+        form = ProductForm()
+
+    return render(request, 'main/sales_entity_form.html', {
+        'form': form,
+        'title': 'Додати товар'
+    })
+
+def sale_create(request):
+    if request.method == 'POST':
+        form = SaleForm(request.POST)
+
+        if form.is_valid():
+            sale = form.save()
+            product = sale.product
+
+            if product.stock_quantity >= sale.quantity:
+                product.stock_quantity -= sale.quantity
+                product.save()
+
+            return redirect('sales_dashboard')
+
+    else:
+        form = SaleForm()
+
+    return render(request, 'main/sales_entity_form.html', {
+        'form': form,
+        'title': 'Оформити продаж'
     })

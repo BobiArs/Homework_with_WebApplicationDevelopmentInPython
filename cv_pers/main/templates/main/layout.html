@@ -60,6 +60,9 @@
                     <li>
                         <a {% if request.resolver_match.url_name == 'library_books' or request.resolver_match.url_name == 'library_readers' or request.resolver_match.url_name == 'library_login' %}aria-current="page"{% endif %} href="{% url 'library_books' %}">Бібліотека</a>
                     </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'sales_dashboard' or request.resolver_match.url_name == 'customer_create' or request.resolver_match.url_name == 'seller_create' or request.resolver_match.url_name == 'product_create' or request.resolver_match.url_name == 'sale_create' %}aria-current="page"{% endif %} href="{% url 'sales_dashboard' %}">Продажі</a>
+                    </li>
                 </ul>
             </nav>
         </div>
