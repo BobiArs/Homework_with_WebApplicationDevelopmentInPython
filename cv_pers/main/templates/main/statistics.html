@@ -1,0 +1,45 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{% if cookie_lang == 'en' %}Statistics{% else %}Статистика відвідувань{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-4", style="margin-bottom: 20px">
+        <h2 style="margin-bottom: 20px;">{% if cookie_lang == 'en' %}User Statistics (from Cookies){% else %}Статистика користувача (з Cookies){% endif %}</h2>
+        <a href="{% url 'cookies_dashboard' %}" class="btn btn-secondary btn-sm">
+            {% if cookie_lang == 'en' %}← Settings{% else %}← Налаштування Cookies{% endif %}
+        </a>
+    </div>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>{% if cookie_lang == 'en' %}User Name{% else %}Ім'я користувача{% endif %}</th>
+                <td><strong>{{ cookie_user_name|default:"Гість (не вказано)" }}</strong></td>
+            </tr>
+            <tr>
+                <th>{% if cookie_lang == 'en' %}Total Visits{% else %}Загальна кількість відвідувань{% endif %}</th>
+                <td><strong>{{ visit_count }}</strong></td>
+            </tr>
+            <tr>
+                <th>{% if cookie_lang == 'en' %}Current Theme{% else %}Поточна тема оформлення{% endif %}</th>
+                <td>
+                    {% if cookie_theme == 'dark' %}
+                        {% if cookie_lang == 'en' %}Dark{% else %}Темна{% endif %}
+                    {% else %}
+                        {% if cookie_lang == 'en' %}Light{% else %}Світла{% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>{% if cookie_lang == 'en' %}Interface Language{% else %}Мова інтерфейсу{% endif %}</th>
+                <td>{% if cookie_lang == 'en' %}English{% else %}Українська{% endif %}</td>
+            </tr>
+            <tr>
+                <th>{% if cookie_lang == 'en' %}Last Visit Date & Time{% else %}Дата та час останнього відвідування{% endif %}</th>
+                <td>{{ last_visit }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

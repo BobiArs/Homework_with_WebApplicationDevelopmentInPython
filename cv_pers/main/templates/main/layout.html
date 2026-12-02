@@ -8,7 +8,7 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
 </head>
-<body>
+<body class="{% if request.COOKIES.site_theme == 'dark' %} theme-dark {% endif %}">
     <a class="skip-link" href="#content">Перейти до основного вмісту</a>
     <header class="site-header">
         <div class="site-header__inner">
@@ -62,6 +62,12 @@
                     </li>
                     <li>
                         <a {% if request.resolver_match.url_name == 'sales_dashboard' or request.resolver_match.url_name == 'customer_create' or request.resolver_match.url_name == 'seller_create' or request.resolver_match.url_name == 'product_create' or request.resolver_match.url_name == 'sale_create' %}aria-current="page"{% endif %} href="{% url 'sales_dashboard' %}">Продажі</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'cookies_dashboard' %}aria-current="page"{% endif %} href="{% url 'cookies_dashboard' %}">Cookies</a>
+                    </li>
+                    <li>
+                        <a {% if request.resolver_match.url_name == 'statistics_page' %}aria-current="page"{% endif %} href="{% url 'statistics_page' %}">Статистика</a>
                     </li>
                 </ul>
             </nav>

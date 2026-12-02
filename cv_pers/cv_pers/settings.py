@@ -48,6 +48,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'main.middlewares.user_controls.RulesAccessMiddleware',
+    'main.middlewares.user_controls.RateLimitMiddleware',
+    'main.middlewares.user_controls.VisitMiddleware',
 ]
 
 ROOT_URLCONF = 'cv_pers.urls'

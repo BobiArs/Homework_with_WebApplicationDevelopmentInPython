@@ -14,3 +14,7 @@ button,.btn { display:inline-flex; align-items:center; justify-content:center; m
 .btn-danger:hover { background: #821d1d; border-color: #821d1d; }
 .btn-sm { min-block-size: 2.1rem; padding: .35rem .75rem; font-size: .9rem; }
 .table-responsive { overflow-x: auto; }
+body.theme-dark { --page: #12161f; --surface: #1b2230; --text: #e5e7eb; --muted: #9ca3af; --border: #2e3748; }
+body.theme-dark .form-control, body.theme-dark .form-select, body.theme-dark input:not([type="radio"]):not([type="checkbox"]), body.theme-dark select,
+body.theme-dark textarea { background: #12161f; color: #e5e7eb; border-color: #374151; }
+body.theme-dark .table th { background: #242d3d; }  body.theme-dark .alert { background: #1e293b; }

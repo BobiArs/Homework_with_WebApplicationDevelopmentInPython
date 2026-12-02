@@ -9,6 +9,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required, permission_required
 from .services import get_all_countries
 from django.contrib.auth import login, logout
+from urllib.parse import quote, unquote
 
 def index(request):
     return render(request, 'main/index.html')
@@ -422,3 +423,64 @@ def sale_create(request):
         'form': form,
         'title': 'Оформити продаж'
     })
+
+# аутентифікація, авторізація, middlewares, cookies -----------------------------------------------------------------------------
+def get_cookie_settings(request):
+    raw_name = request.COOKIES.get('user_name', '')
+    user_name = unquote(raw_name) if raw_name else ''
+    theme = request.COOKIES.get('site_theme', 'light')
+    lang = request.COOKIES.get('site_lang', 'uk')
+
+    return {
+        'cookie_user_name': user_name,
+        'cookie_theme': theme,
+        'cookie_lang': lang,
+    }
+
+def rules_page(request):
+    if request.method == 'POST':
+        response = redirect('cookies_dashboard')
+        response.set_cookie('accepted_rules', 'true', max_age=30 * 24 * 60 * 60)
+        return response
+
+    context = get_cookie_settings(request)
+    return render(request, 'main/rules.html', context)
+
+def cookies_dashboard(request):
+    context = get_cookie_settings(request)
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        response = redirect('cookies_dashboard')
+
+        if action == 'save_name':
+            name = request.POST.get('user_name', '').strip()
+
+            if name:
+                response.set_cookie('user_name', quote(name), max_age=7 * 24 * 60 * 60)
+
+        elif action == 'delete_name':
+            response.delete_cookie('user_name')
+
+        elif action == 'toggle_theme':
+            current_theme = request.COOKIES.get('site_theme', 'light')
+            new_theme = 'dark' if current_theme == 'light' else 'light'
+            response.set_cookie('site_theme', new_theme, max_age=30 * 24 * 60 * 60)
+
+        elif action == 'set_lang':
+            new_lang = request.POST.get('lang', 'uk')
+            if new_lang in ['uk', 'en']:
+                response.set_cookie('site_lang', new_lang, max_age=30 * 24 * 60 * 60)
+
+        return response
+
+    return render(request, 'main/cookies_dashboard.html', context)
+
+def statistics_page(request):
+    context = get_cookie_settings(request)
+    context.update({
+        'visit_count': request.COOKIES.get('visit_count', '1'),
+        'last_visit': request.COOKIES.get('last_visit', 'Перше відвідування'),
+    })
+
+    return render(request, 'main/statistics.html', context)

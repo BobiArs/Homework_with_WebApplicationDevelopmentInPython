@@ -47,4 +47,9 @@ urlpatterns = [
     path('sales/sellers/add/', views.seller_create, name='seller_create'),
     path('sales/products/add/', views.product_create, name='product_create'),
     path('sales/add/', views.sale_create, name='sale_create'),
+
+    # аутентифікація, авторізація, middlewares, cookies -------------------------------------------------------------------------------------
+    path('cookies/', views.cookies_dashboard, name='cookies_dashboard'),
+    path('statistics/', views.statistics_page, name='statistics_page'),
+    path('rules/', views.rules_page, name='rules_page'),
 ]

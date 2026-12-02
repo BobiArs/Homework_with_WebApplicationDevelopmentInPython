@@ -1,0 +1,76 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{% if cookie_lang == 'en' %}Cookies & Settings{% else %}Cookies та налаштування{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    {% if cookie_user_name %}
+        <div class="alert alert-success mb-4">
+            {% if cookie_lang == 'en' %}
+                <strong>Welcome, {{ cookie_user_name }}! Glad to see you again!</strong>
+            {% else %}
+                <strong>Вітаємо, {{ cookie_user_name }}! Радий знову вас бачити!</strong>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_name">
+            <button type="submit" class="btn btn-danger btn-sm">
+                {% if cookie_lang == 'en' %}Delete name Cookie{% else %}Видалити Cookie з ім'ям{% endif %}
+            </button>
+        </form>
+    {% else %}
+        <h2>{% if cookie_lang == 'en' %}Introduce yourself{% else %}Знайомство (Cookie на 7 днів){% endif %}</h2>
+        <p class="text-muted">
+            {% if cookie_lang == 'en' %}
+                Enter your name so the site remembers you for 7 days
+            {% else %}
+                Введіть своє ім'я, щоб сайт запам'ятав вас на 7 днів
+            {% endif %}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="save_name">
+            <div class="d-flex align-items-center">
+                <input type="text" name="user_name" class="form-control" style="max-inline-size: 20rem;" placeholder="{% if cookie_lang == 'en' %}Your name...{% else %}Ваше ім'я (наприклад, Андрію)...{% endif %}" required>
+                <button type="submit" class="btn">
+                    {% if cookie_lang == 'en' %}Save name{% else %}Зберегти ім'я{% endif %}
+                </button>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+<div class="row g-3">
+    <div class="card">
+        <h3>{% if cookie_lang == 'en' %}Site Theme{% else %}Тема оформлення{% endif %}</h3>
+        <p class="text-muted">
+            {% if cookie_lang == 'en' %}Current theme:{% else %}Поточна тема:{% endif %}
+            <strong>{% if cookie_theme == 'dark' %}{% if cookie_lang == 'en' %}Dark{% else %}Темна{% endif %}{% else %}{% if cookie_lang == 'en' %}Light{% else %}Світла{% endif %}{% endif %}</strong>
+        </p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="toggle_theme">
+            <button type="submit" class="btn btn-secondary">
+                {% if cookie_lang == 'en' %}Switch theme{% else %}Перемкнути тему (Світла / Темна){% endif %}
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>{% if cookie_lang == 'en' %}Interface Language{% else %}Мова інтерфейсу{% endif %}</h3>
+        <p class="text-muted">
+            {% if cookie_lang == 'en' %}Selected language:{% else %}Обрана мова:{% endif %}
+            <strong>{% if cookie_lang == 'en' %}English (EN){% else %}Українська (UK){% endif %}</strong>
+        </p>
+        <form method="POST" class="d-flex">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="set_lang">
+            <button type="submit" name="lang" value="uk" class="btn {% if cookie_lang != 'uk' %}btn-secondary{% endif %} btn-sm">Українська</button>
+            <button type="submit" name="lang" value="en" class="btn {% if cookie_lang != 'en' %}btn-secondary{% endif %} btn-sm">English</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

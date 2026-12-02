@@ -1,0 +1,21 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Правила користування сайтом{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="card">
+        <h2>Правила користування сайтом</h2>
+        <p>Для продовження роботи з сайтом необхідно ознайомитися з правилами та погодитися на використання файлів <strong>Cookies</strong>.</p>
+        <ul class="mb-4">
+            <li>Сайт використовує Cookies для збереження вашого імені, теми оформлення та мови.</li>
+            <li>Лічильник відвідувань та обмеження запитів (до 10 на хвилину) працюють автоматично.</li>
+        </ul>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success w-100">Приймаю правила та продовжити</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
