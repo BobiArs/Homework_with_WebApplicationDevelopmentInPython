@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeadInstitutionBobi — Навігація RestAPI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #1e293b;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        .section-title {
+            margin-top: 30px;
+            color: #475569;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .info h3 {
+            margin: 0 0 6px 0;
+            color: #0f172a;
+        }
+        .info p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-secondary {
+            background-color: #0d9488;
+        }
+        .btn-secondary:hover {
+            background-color: #0f766e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HeadInstitutionBobi — Панель навігації RestAPI</h1>
+        <p>Швидкий перехід до робочих ендпоінтів інформаційної системи університету</p>
+
+        <div class="section-title" style="margin-bottom: 20px">Студенти</div>
+
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / POST</span> Список та створення студентів
+                </h3>
+                <p>Перегляд повної бази студентів університету, пошук за ім'ям/поштою та реєстрація нових студентів</p>
+            </div>
+            <a href="{% url 'student-list-create' %}" class="btn">Перейти до /students/</a>
+        </div>
+
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / PUT / DELETE</span> Картка студента (приклад ID = 1)
+                </h3>
+                <p>Перегляд детальної інформації, редагування даних або видалення студента з ID=1 (зміни цифру в адресі для іншого ID)</p>
+            </div>
+            <a href="{% url 'student-detail' pk=1 %}" class="btn btn-secondary">Студент #1</a>
+        </div>
+
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET</span> Курси студента (приклад ID = 1)
+                </h3>
+                <p>Відображає перелік усіх навчальних курсів, на які записаний конкретний студент</p>
+            </div>
+            <a href="{% url 'student-courses' pk=1 %}" class="btn btn-secondary">Курси студента #1</a>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 20px">Викладачі</div>
+
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / POST</span> Список та створення викладачів
+                </h3>
+                <p>Перегляд усіх викладачів, фільтрація за кафедрою чи спеціалізацією, а також додавання нового викладача</p>
+            </div>
+            <a href="{% url 'teacher-list-create' %}" class="btn">Перейти до /teachers/</a>
+        </div>
+
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / PUT / DELETE</span> Картка викладача (приклад ID = 1)
+                </h3>
+                <p>Перегляд профілю, оновлення досвіду чи кафедри або видалення викладача з ID=1</p>
+            </div>
+            <a href="{% url 'teacher-detail' pk=1 %}" class="btn btn-secondary">Викладач #1</a>
+        </div>
+
+         <div class="section-title" style="margin-bottom: 20px">Кафедри</div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / POST</span> Список та створення кафедр
+                </h3>
+                <p>Перегляд усіх кафедр університету та створення нової кафедри</p>
+            </div>
+            <a href="{% url 'department-list-create' %}" class="btn">/api/departments/</a>
+        </div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / PUT / DELETE</span> Картка кафедри (ID = 1)
+                </h3>
+                <p>Редагування опису чи корпусу кафедри, або видалення кафедри</p>
+            </div>
+            <a href="{% url 'department-detail' pk=1 %}" class="btn btn-secondary">Кафедра #1</a>
+        </div>
+        <div class="card">
+            <div class="info">
+                <h3><span class="badge">GET</span> Викладачі кафедри (ID = 1)</h3>
+                <p>Перелік усіх викладачів, закріплених за вибраною кафедрою</p>
+            </div>
+            <a href="{% url 'department-teachers' pk=1 %}" class="btn btn-secondary">Викладачі кафедри #1</a>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 20px">Навчальні курси</div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / POST</span> Список, пошук та створення курсів
+                </h3>
+                <p>Перегляд курсів, фільтрація за кафедрою (?department=1) та пошук за назвою (?search=...)</p>
+            </div>
+            <a href="{% url 'course-list-create' %}" class="btn">/api/courses/</a>
+        </div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / PUT / DELETE</span> Картка курсу (ID = 1)
+                </h3>
+                <p>Детальна інформація про курс, зміна викладача чи кредитів, видалення курсу</p>
+            </div>
+            <a href="{% url 'course-detail' pk=1 %}" class="btn btn-secondary">Курс #1</a>
+        </div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET</span> Студенти на курсі (ID = 1)
+                </h3>
+                <p>Список усіх студентів, які записані на вибраний навчальний курс</p>
+            </div>
+            <a href="{% url 'course-students' pk=1 %}" class="btn btn-secondary">Студенти курсу #1</a>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 20px">Та Записи на курси + успішність</div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / POST</span> Усі записи та запис студента на курс
+                </h3>
+                <p>Перегляд успішності (фільтр ?student=1 або ?course=1) та запис студента на курс із захистом від дублів</p>
+            </div>
+            <a href="{% url 'enrollment-list-create' %}" class="btn">/api/enrollments/</a>
+        </div>
+        <div class="card">
+            <div class="info">
+                <h3>
+                    <span class="badge">GET / PATCH / DELETE</span> Оцінка, статус та видалення запису (ID = 1)
+                </h3>
+                <p>Встановлення оцінки (grade), зміна статусу (In Progress, Completed, Failed) або відрахування з курсу</p>
+            </div>
+            <a href="{% url 'enrollment-detail' pk=1 %}" class="btn btn-secondary">Запис #1</a>
+        </div>
+    </div>
+</body>
+</html>
+
