@@ -1,0 +1,6 @@
+Create Docker MYSQL DB:
+docker run -d --name mysql-drf-hw -e MYSQL_ROOT_PASSWORD=rootpass -e MYSQL_DATABASE=drf_db_hw -p 3307:3306 mysql:latest
+
+Міграції:
+python manage.py makemigrations
+python manage.py migrate
