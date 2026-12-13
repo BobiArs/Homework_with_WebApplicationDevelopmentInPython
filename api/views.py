@@ -1,3 +1,5 @@
+import random
+
 from rest_framework.response import Response
 from rest_framework.request import Request
 from rest_framework.views import APIView
@@ -6,7 +8,7 @@ from rest_framework import viewsets
 
 from django.core.exceptions import ObjectDoesNotExist
 
-
+from .data_sources import PREDICTIONS, POEMS
 
 """
 APIView
@@ -250,3 +252,188 @@ class CategoryView(APIView):
                 "message": "Category not found",
                 "data": None
             }, status=status.HTTP_404_NOT_FOUND)
+
+# DRG ------------------------------------------------------------------------------------
+class FortuneCookieView(APIView):
+    def get(self, request: Request):
+        prediction = random.choice(PREDICTIONS)
+
+        return Response({
+            "status": status.HTTP_200_OK,
+            "message": "Your prediction",
+            "data": {
+                "prediction": prediction
+            }
+        }, status=status.HTTP_200_OK)
+
+class RandomNumberView(APIView):
+    def get(self, request: Request):
+        mode = request.query_params.get("mode", "single")
+
+        if mode == "single":
+            number = random.randint(1, 100)
+
+            return Response({
+                "status": status.HTTP_200_OK,
+                "mode": "single",
+                "data": {"number": number}
+            }, status=status.HTTP_200_OK)
+
+        elif mode == "range":
+            try:
+                min_val = int(request.query_params.get("min", 1))
+                max_val = int(request.query_params.get("max", 100))
+
+                if min_val > max_val:
+                    return Response({
+                        "status": status.HTTP_400_BAD_REQUEST,
+                        "message": "min cannot be greater than max"
+                    }, status=status.HTTP_400_BAD_REQUEST)
+
+                number = random.randint(min_val, max_val)
+
+                return Response({
+                    "status": status.HTTP_200_OK,
+                    "mode": "range",
+                    "range": {"min": min_val, "max": max_val},
+                    "data": {"number": number}
+                }, status=status.HTTP_200_OK)
+
+            except ValueError:
+                return Response({
+                    "status": status.HTTP_400_BAD_REQUEST,
+                    "message": "min and max must be integers"
+                }, status=status.HTTP_400_BAD_REQUEST)
+
+        elif mode == "list":
+            try:
+                count = int(request.query_params.get("count", 5))
+                min_val = int(request.query_params.get("min", 1))
+                max_val = int(request.query_params.get("max", 100))
+
+                if count < 1 or count > 100:
+                    return Response({
+                        "status": status.HTTP_400_BAD_REQUEST,
+                        "message": "count must be between 1 and 100"
+                    }, status=status.HTTP_400_BAD_REQUEST)
+
+                if min_val > max_val:
+                    return Response({
+                        "status": status.HTTP_400_BAD_REQUEST,
+                        "message": "min cannot be greater than max"
+                    }, status=status.HTTP_400_BAD_REQUEST)
+
+                numbers = [random.randint(min_val, max_val) for _ in range(count)]
+
+                return Response({
+                    "status": status.HTTP_200_OK,
+                    "mode": "list",
+                    "count": count,
+                    "data": {"numbers": numbers}
+                }, status=status.HTTP_200_OK)
+
+            except ValueError:
+                return Response({
+                    "status": status.HTTP_400_BAD_REQUEST,
+                    "message": "count, min and max must be integers"
+                }, status=status.HTTP_400_BAD_REQUEST)
+
+        return Response({
+            "status": status.HTTP_400_BAD_REQUEST,
+            "message": "Invalid mode. Use: single, range, or list"
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+class RandomPoemView(APIView):
+    def get(self, request: Request):
+        author = request.query_params.get("author", "").strip()
+        theme = request.query_params.get("theme", "").strip()
+
+        filtered_poems = POEMS
+
+        if author:
+            filtered_poems = [
+                p for p in filtered_poems
+                if author.lower() in p["author"].lower()
+            ]
+
+        if theme:
+            filtered_poems = [
+                p for p in filtered_poems
+                if theme.lower() == p["theme"].lower()
+            ]
+
+        if not filtered_poems:
+            return Response({
+                "status": status.HTTP_404_NOT_FOUND,
+                "message": "No poems found for the given criteria",
+                "data": None
+            }, status=status.HTTP_404_NOT_FOUND)
+
+        selected_poem = random.choice(filtered_poems)
+
+        return Response({
+            "status": status.HTTP_200_OK,
+            "message": "Ok",
+            "data": selected_poem
+        }, status=status.HTTP_200_OK)
+
+class PoemCatalogView(APIView):
+    def get(self, request: Request):
+        info_type = request.query_params.get("type", "").strip()
+        author = request.query_params.get("author", "").strip()
+        theme = request.query_params.get("theme", "").strip()
+
+        if info_type == "authors":
+            authors = sorted({p["author"] for p in POEMS})
+            return Response({
+                "status": status.HTTP_200_OK,
+                "data": {"authors": authors}
+            }, status=status.HTTP_200_OK)
+
+        if info_type == "themes":
+            themes = sorted({p["theme"] for p in POEMS})
+            return Response({
+                "status": status.HTTP_200_OK,
+                "data": {"themes": themes}
+            }, status=status.HTTP_200_OK)
+
+        if author:
+            titles = [
+                p["title"] for p in POEMS
+                if author.lower() in p["author"].lower()
+            ]
+
+            if not titles:
+                return Response({
+                    "status": status.HTTP_404_NOT_FOUND,
+                    "message": f"No poems found for author: {author}"
+                }, status=status.HTTP_404_NOT_FOUND)
+
+            return Response({
+                "status": status.HTTP_200_OK,
+                "author": author,
+                "data": {"titles": titles}
+            }, status=status.HTTP_200_OK)
+
+        if theme:
+            titles = [
+                p["title"] for p in POEMS
+                if theme.lower() == p["theme"].lower()
+            ]
+
+            if not titles:
+                return Response({
+                    "status": status.HTTP_404_NOT_FOUND,
+                    "message": f"No poems found for theme: {theme}"
+                }, status=status.HTTP_404_NOT_FOUND)
+
+            return Response({
+                "status": status.HTTP_200_OK,
+                "theme": theme,
+                "data": {"titles": titles}
+            }, status=status.HTTP_200_OK)
+
+        return Response({
+            "status": status.HTTP_400_BAD_REQUEST,
+            "message": "Specify query parameter: ?type=authors, ?type=themes, ?author=<name>, or ?theme=<name>"
+        }, status=status.HTTP_400_BAD_REQUEST)
